@@ -167,8 +167,8 @@ header:after{content:"";position:absolute;right:-120px;top:-160px;width:520px;he
 /* ===== 右側:我的配息月曆 ===== */
 /* ===== 分頁導覽 ===== */
 .tabs{position:sticky;top:10px;z-index:60;display:flex;align-items:center;gap:6px;background:var(--glass);backdrop-filter:blur(10px);border-radius:18px;box-shadow:var(--shadow);padding:6px;margin-bottom:22px;overflow-x:auto}
-.tabs button{border:0;background:none;border-radius:14px;padding:14px 24px;font-family:inherit;font-size:17px;font-weight:800;line-height:1;letter-spacing:.02em;color:var(--sub);cursor:pointer;white-space:nowrap;display:flex;align-items:center;gap:8px}
-.tabs button:hover{background:var(--bg);color:var(--ink)}
+.tabs button,.tabs a.tl{text-decoration:none;border:0;background:none;border-radius:14px;padding:14px 24px;font-family:inherit;font-size:17px;font-weight:800;line-height:1;letter-spacing:.02em;color:var(--sub);cursor:pointer;white-space:nowrap;display:flex;align-items:center;gap:8px}
+.tabs button:hover,.tabs a.tl:hover{background:var(--bg);color:var(--ink)}
 .tabs button.on{background:linear-gradient(120deg,#1f3cff,#7b2ff7);color:#fff;box-shadow:0 8px 18px -8px rgba(31,60,255,.7)}
 .tabs .ic{font-style:normal;font-size:20px;line-height:1}
 .tabs .n{background:#ff3d77;color:#fff;border-radius:999px;font-size:11px;padding:3px 7px;min-width:20px;text-align:center}
@@ -179,7 +179,7 @@ header:after{content:"";position:absolute;right:-120px;top:-160px;width:520px;he
 @keyframes pgIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .tabs .sm{display:none}
 @media(max-width:1099px){.tabs .mini{display:none}}
-@media(max-width:700px){.tabs .mini{display:none}.tabs button{flex:1;justify-content:center;padding:11px 6px;font-size:14px;gap:5px}.tabs .lg{display:none}.tabs .sm{display:inline}}
+@media(max-width:700px){.tabs .mini{display:none}.tabs button{flex:1;justify-content:center;padding:11px 6px;font-size:14px;gap:5px}.tabs .lg{display:none}.tabs .sm{display:inline}.tabs a.tl{flex:1;justify-content:center;padding:11px 6px;font-size:14px;gap:5px}}
 /* ===== 配息試算頁 ===== */
 .calc{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start}
 .calc .col{display:flex;flex-direction:column;gap:22px}
@@ -393,6 +393,7 @@ td.r,th.r{text-align:right}
   .wrap{margin-top:-40px;padding:0 12px 24px}
   .tabs{position:fixed;top:auto;left:0;right:0;bottom:0;margin:0;border-radius:22px 22px 0 0;padding:6px 8px calc(6px + env(safe-area-inset-bottom));
     box-shadow:0 -8px 30px -12px rgba(20,26,46,.35);overflow:visible;gap:4px}
+  .tabs a.tl{flex:1;flex-direction:column;gap:3px;padding:8px 4px 7px;font-size:11px;border-radius:14px}
   .tabs button{flex:1;flex-direction:column;gap:3px;padding:8px 4px 7px;font-size:11px;border-radius:14px;position:relative}
   .tabs .ic{font-size:21px;line-height:1}
   .tabs .n{position:absolute;top:3px;left:calc(50% + 6px);font-size:10px;padding:2px 6px;min-width:18px}
@@ -445,6 +446,7 @@ button,.chip,.cat,.lr,.card{-webkit-tap-highlight-color:transparent}
     <button data-tab="etf"><i class="ic">📊</i><span class="lg">ETF 總覽</span><span class="sm">總覽</span></button>
     <button data-tab="calc"><i class="ic">💰</i><span class="lg">我的配息試算</span><span class="sm">配息試算</span> <span class="n" id="tabN">0</span></button>
     <button data-tab="plan"><i class="ic">🎯</i><span class="lg">退休規劃</span><span class="sm">退休</span></button>
+    <a class="tl" href="compare.html"><i class="ic">⚖️</i><span class="lg">ETF 比較</span><span class="sm">比較</span></a>
     <span class="mini" id="tabMini" data-tab="calc"></span>
   </nav>
 

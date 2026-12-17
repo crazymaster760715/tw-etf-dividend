@@ -88,7 +88,9 @@ def main():
     q = bulk_quotes()
     need_full = set(new_ids) | set(new_split)
     appended = 0
-    for e in master:
+    # 額外追蹤的個股(持股頁用,例如華邦電 2344):只接股價和配息,不放進 ETF 總表
+    extra = [{"id": str(x)} for x in (load(os.path.join(DATA, "extra_stocks.json"), []) or []) if str(x) not in {e["id"] for e in master}]
+    for e in master + extra:
         sid = e["id"]; pp = os.path.join(DATA, "prices", sid + ".json")
         rows = load(pp)
         if rows is None: need_full.add(sid); continue
